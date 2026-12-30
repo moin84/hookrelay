@@ -1,0 +1,13 @@
+version: "2"
+sql:
+  - engine: postgresql
+    schema:
+      - migrations/00001_init_schema.sql
+      - migrations/00002_partition_attempts.sql
+    queries: internal/platform/store/queries.sql
+    gen:
+      go:
+        package: dbgen
+        out: internal/platform/dbgen
+        sql_package: pgx/v5
+        omit_unused_structs: true
